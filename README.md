@@ -42,7 +42,9 @@ Preencha o `.env`:
 |---|---|
 | `JWT_SECRET` | Texto longo e aleatório usado para assinar os tokens |
 | `DATABASE_URL` | String de conexão do PostgreSQL |
+| `FRONTEND_URL` | URL de origem do frontend autorizado a acessar a API por meio do CORS |
 | `TRUST_PROXY` | Define se o Express deve confiar nos cabeçalhos enviados pelo proxy para identificar o IP original do cliente |
+| `TRUST_PROXY=0` | Indica que o Express não deve confiar em nenhum proxy intermediário |
 
 Depois:
 

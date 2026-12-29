@@ -11,7 +11,10 @@ import { pool, type Usuario } from './db'
 dotenv.config()
 
 const app = express()
-app.use(cors())
+
+const frontendUrl = process.env.FRONTEND_URL ?? 'http://localhost:5173'
+
+app.use(cors({ origin: frontendUrl }))
 app.use(express.json())
 
 const proxies = Number(process.env.TRUST_PROXY ?? 0)
@@ -19,7 +22,7 @@ if (proxies > 0) {
     app.set('trust proxy', proxies)
 }
 
-const PORT = 3000
+const PORT = Number(process.env.PORT) || 3000
 
 const segredoLido = process.env.JWT_SECRET
 
